@@ -284,3 +284,34 @@ test("the session's record keeps the hello's engine and its valid surface names"
   })
   assert.equal(hub.snapshot().session.engine, null)
 })
+
+test('a job queued for a session that stops is lost when another takes over, and never reaches it', () => {
+  const { clock, now } = clockAt()
+  const hub = createHub({ now, staleMs: 5_000, jobTimeoutMs: 60_000 })
+  const { client: first } = hub.hello({ protocol: BRIDGE_PROTOCOL, session: { id: 's-1' }, probes: PROBES })
+  const { job } = hub.enqueue('clock.now', {})
+
+  clock.now += 6_000
+  const { client: second } = hub.hello({ protocol: BRIDGE_PROTOCOL, session: { id: 's-2' }, probes: PROBES })
+  assert.equal(hub.next(first), undefined, 'the stale client is forgotten')
+  assert.equal(hub.next(second), null, 'the new session is given no job queued for the old one')
+  assert.equal(
+    hub.snapshot().jobs.some(one => one.id === job),
+    false,
+    'the old session’s jobs are gone from the record',
+  )
+})
+
+test('a page waiting on a job queued for a session that is replaced hears it as lost', async () => {
+  const { clock, now } = clockAt()
+  const hub = createHub({ now, staleMs: 5_000, jobTimeoutMs: 60_000 })
+  hub.hello({ protocol: BRIDGE_PROTOCOL, session: { id: 's-1' }, probes: PROBES })
+  const { job } = hub.enqueue('clock.now', {})
+  const waiting = hub.settled(job, 1_000)
+
+  clock.now += 6_000
+  hub.hello({ protocol: BRIDGE_PROTOCOL, session: { id: 's-2' }, probes: PROBES })
+  const settled = await waiting
+  assert.equal(settled.status, 'lost')
+  assert.match(settled.error, /took another session/)
+})

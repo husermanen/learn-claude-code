@@ -286,6 +286,16 @@ function connect() {
     const was = state.session
     state.session = JSON.parse(message.data)
     renderHeader()
+    // A different session took over: the server cleared its record, so the page drops the old one's too.
+    if (was !== null && was.facts?.id !== state.session?.facts?.id) {
+      state.runs = []
+      state.traces = []
+      state.taps = []
+      state.jobs = new Map()
+      state.mirror = { ...MIRROR_DEFAULTS }
+      resetComponentCommands()
+      renderFeed(state)
+    }
     if (
       was?.client !== state.session?.client ||
       was?.isConnected !== state.session?.isConnected ||
