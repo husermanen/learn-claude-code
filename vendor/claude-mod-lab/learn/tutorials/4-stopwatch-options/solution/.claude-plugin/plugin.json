@@ -1,0 +1,24 @@
+{
+  "name": "stopwatch",
+  "version": "0.2.0-beta.1",
+  "description": "Times the model's tool calls in a session",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "ignore": {
+      "title": "Tools to leave out",
+      "type": "string",
+      "description": "Tool names stopwatch does not time, separated by commas",
+      "default": ""
+    },
+    "slowAfter": {
+      "title": "Slow after, in seconds",
+      "type": "number",
+      "description": "A call that takes longer than this is marked slow on the status line and in the pane",
+      "default": 5
+    }
+  },
+  "author": {
+    "name": "Really Him"
+  },
+  "license": "MIT"
+}

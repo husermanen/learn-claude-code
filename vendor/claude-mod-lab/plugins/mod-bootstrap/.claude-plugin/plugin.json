@@ -1,0 +1,9 @@
+{
+  "name": "mod-bootstrap",
+  "version": "0.2.0",
+  "description": "A skill that creates a working starter mod with hooks, types, tests, and a README",
+  "license": "MIT",
+  "author": {
+    "name": "Really Him"
+  }
+}

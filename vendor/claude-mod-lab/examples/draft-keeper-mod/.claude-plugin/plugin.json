@@ -1,0 +1,9 @@
+{
+  "name": "draft-keeper-mod",
+  "version": "0.2.0",
+  "description": "Saves drafts cleared with Ctrl+C so you can restore them with Tab",
+  "author": {
+    "name": "Really Him"
+  },
+  "license": "MIT"
+}

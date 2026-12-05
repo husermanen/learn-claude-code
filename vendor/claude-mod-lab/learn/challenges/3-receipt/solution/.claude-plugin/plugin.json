@@ -1,0 +1,9 @@
+{
+  "name": "receipt",
+  "version": "0.2.0-beta.1",
+  "description": "A challenge: a tool the model can call",
+  "author": {
+    "name": "Really Him"
+  },
+  "license": "MIT"
+}

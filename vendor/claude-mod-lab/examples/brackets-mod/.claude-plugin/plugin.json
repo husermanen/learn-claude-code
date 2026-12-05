@@ -1,0 +1,9 @@
+{
+  "name": "brackets-mod",
+  "version": "0.2.0",
+  "description": "Automatically closes brackets in the prompt box and highlights matching pairs",
+  "author": {
+    "name": "Really Him"
+  },
+  "license": "MIT"
+}

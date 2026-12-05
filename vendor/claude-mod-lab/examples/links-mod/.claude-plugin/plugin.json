@@ -1,0 +1,10 @@
+{
+  "name": "links-mod",
+  "version": "0.2.0",
+  "description": "Shows how a mod can handle clicks on links in a Markdown pane",
+  "author": {
+    "name": "Really Him"
+  },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

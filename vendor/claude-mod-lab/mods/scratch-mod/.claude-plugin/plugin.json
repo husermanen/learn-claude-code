@@ -1,0 +1,8 @@
+{
+  "name": "scratch-mod",
+  "version": "0.2.0",
+  "description": "Small hook patterns to edit and test: rewrite, guard, act after next, answer a $ call, state, and which hooks see a call",
+  "license": "MIT",
+  "author": { "name": "Really Him" },
+  "types": "./types/index.d.ts"
+}

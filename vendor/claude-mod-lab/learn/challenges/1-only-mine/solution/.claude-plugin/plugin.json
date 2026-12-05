@@ -1,0 +1,9 @@
+{
+  "name": "only-mine",
+  "version": "0.2.0-beta.1",
+  "description": "A challenge: answer your own calls on $ and no one else's",
+  "author": {
+    "name": "Really Him"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "image-mod",
+  "version": "0.2.0",
+  "description": "Generates an image in a pane and updates its pixels with $.ui.blit",
+  "author": {
+    "name": "Really Him"
+  },
+  "license": "MIT"
+}

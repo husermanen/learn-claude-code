@@ -1,0 +1,85 @@
+{
+  "name": "claude-mod-lab",
+  "owner": {
+    "name": "Really Him"
+  },
+  "description": "A comprehensive workbench for Claude Code mods: explore the mod API, trace the interaction of mods in a live session, and learn how to build your own mods from the ground up",
+  "plugins": [
+    {
+      "name": "mod-lab",
+      "source": "./mods/mod-lab"
+    },
+    {
+      "name": "mod-lab-bridge",
+      "source": "./mods/mod-lab-bridge"
+    },
+    {
+      "name": "mod-lab-target",
+      "source": "./mods/mod-lab-target"
+    },
+    {
+      "name": "mod-lab-keys",
+      "source": "./mods/mod-lab-keys"
+    },
+    {
+      "name": "gallery-mod",
+      "source": "./mods/gallery-mod"
+    },
+    {
+      "name": "raster-mod",
+      "source": "./examples/raster-mod"
+    },
+    {
+      "name": "image-mod",
+      "source": "./examples/image-mod"
+    },
+    {
+      "name": "svg-mod",
+      "source": "./examples/svg-mod"
+    },
+    {
+      "name": "links-mod",
+      "source": "./examples/links-mod"
+    },
+    {
+      "name": "hover-mod",
+      "source": "./examples/hover-mod"
+    },
+    {
+      "name": "band-mod",
+      "source": "./examples/band-mod"
+    },
+    {
+      "name": "sites-mod",
+      "source": "./examples/sites-mod"
+    },
+    {
+      "name": "brackets-mod",
+      "source": "./examples/brackets-mod"
+    },
+    {
+      "name": "keycast-mod",
+      "source": "./examples/keycast-mod"
+    },
+    {
+      "name": "shortcodes-mod",
+      "source": "./examples/shortcodes-mod"
+    },
+    {
+      "name": "paint-mod",
+      "source": "./examples/paint-mod"
+    },
+    {
+      "name": "paste-guard-mod",
+      "source": "./examples/paste-guard-mod"
+    },
+    {
+      "name": "draft-keeper-mod",
+      "source": "./examples/draft-keeper-mod"
+    },
+    {
+      "name": "mod-bootstrap",
+      "source": "./plugins/mod-bootstrap"
+    }
+  ]
+}
