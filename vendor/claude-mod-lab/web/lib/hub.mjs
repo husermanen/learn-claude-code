@@ -142,6 +142,14 @@ export function createHub({ now = Date.now, staleMs = 5_000, jobTimeoutMs = 60_0
         }
       }
       if (!isSameSession) {
+        // Jobs queued for the session that stopped must not reach the one that takes over.
+        for (const job of jobs.values()) {
+          if (job.status === 'done' || job.status === 'lost') continue
+          job.status = 'lost'
+          job.error = 'the explorer took another session before this job was answered'
+          emit('job', jobView(job))
+        }
+        jobs.clear()
         runs = []
         traces = []
         taps = []
