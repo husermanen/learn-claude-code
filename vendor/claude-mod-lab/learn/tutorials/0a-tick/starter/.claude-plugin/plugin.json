@@ -1,0 +1,10 @@
+{
+  "name": "tick",
+  "version": "0.2.0-beta.1",
+  "description": "A stopwatch in a pane",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Really Him"
+  },
+  "license": "MIT"
+}

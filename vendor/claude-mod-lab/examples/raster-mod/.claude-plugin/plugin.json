@@ -1,0 +1,9 @@
+{
+  "name": "raster-mod",
+  "version": "0.2.0",
+  "description": "Demonstrates animated raster graphics in a pane, updated with $.ui.blit without rerendering",
+  "author": {
+    "name": "Really Him"
+  },
+  "license": "MIT"
+}

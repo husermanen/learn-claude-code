@@ -1,0 +1,10 @@
+{
+  "name": "mod-lab-keys",
+  "version": "0.2.1",
+  "description": "Records prompt box changes caused by history recall, clearing the draft, or plugin actions",
+  "license": "MIT",
+  "author": {
+    "name": "Really Him"
+  },
+  "types": "./types/index.d.ts"
+}

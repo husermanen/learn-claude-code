@@ -1,0 +1,11 @@
+{
+  "name": "mod-lab",
+  "version": "0.2.1",
+  "description": "Run mod API calls in a live session and inspect their results and dispatched events",
+  "license": "MIT",
+  "author": {
+    "name": "Really Him"
+  },
+  "types": "./types/index.d.ts",
+  "dependencies": ["mod-lab-keys", "mod-lab-target"]
+}

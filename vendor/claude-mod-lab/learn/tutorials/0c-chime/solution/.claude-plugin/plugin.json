@@ -1,0 +1,9 @@
+{
+  "name": "chime",
+  "version": "0.2.0-beta.1",
+  "description": "A chime when Claude finishes a long answer, and its first sentence said aloud",
+  "author": {
+    "name": "Really Him"
+  },
+  "license": "MIT"
+}

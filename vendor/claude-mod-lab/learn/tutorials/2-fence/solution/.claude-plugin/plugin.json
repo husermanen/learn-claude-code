@@ -1,0 +1,9 @@
+{
+  "name": "fence",
+  "version": "0.2.0-beta.1",
+  "description": "Keeps .env files from plugins' reads and the model's Read tool",
+  "author": {
+    "name": "Really Him"
+  },
+  "license": "MIT"
+}

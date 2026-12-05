@@ -1,0 +1,10 @@
+{
+  "name": "egg",
+  "version": "0.2.0-beta.1",
+  "description": "An egg timer above the prompt",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Really Him"
+  },
+  "license": "MIT"
+}
