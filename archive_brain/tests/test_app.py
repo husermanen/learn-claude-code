@@ -260,5 +260,34 @@ class SyncTests(TempFolder):
         self.assertFalse(any(r["path"] == "/archives/stale.md" for r in client.beta.memory_stores.memories.rows.values()))
 
 
+class LearningAndAutomationTests(TempFolder):
+    def test_restored_file_is_not_suggested_again(self):
+        from archive_brain import feedback
+        from archive_brain.__main__ import main
+
+        self.write("report.txt", b"same")
+        self.write("report copy.txt", b"same")
+        self.assertEqual(main(["clean", str(self.root), "--apply", "--yes"]), 0)
+        qdir = next(p for p in (self.root / scan.QUARANTINE_DIRNAME).iterdir() if p.is_dir() and p.name != "runs")
+        self.assertEqual(main(["restore", str(qdir)]), 0)
+        self.assertTrue((self.root / "report copy.txt").exists())
+
+        self.assertEqual(feedback.load_rejected(self.root), {"report copy.txt"})
+        actions, skipped = feedback.filter_actions(self.root, cleanup.plan_cleanup(scan.scan(self.root)))
+        self.assertEqual(actions, [])
+        self.assertEqual(skipped, 1)
+
+    def test_auto_once_writes_a_run_report_and_changes_nothing(self):
+        from archive_brain.__main__ import main
+
+        self.write("report.txt", b"same")
+        self.write("report copy.txt", b"same")
+        self.assertEqual(main(["auto", str(self.root), "--once"]), 0)
+        runs = list((self.root / scan.QUARANTINE_DIRNAME / "runs").glob("*.txt"))
+        self.assertEqual(len(runs), 1)
+        self.assertIn("Duplicate groups: 1", runs[0].read_text(encoding="utf-8"))
+        self.assertTrue((self.root / "report copy.txt").exists())  # automation does not clean by default
+
+
 if __name__ == "__main__":
     unittest.main()

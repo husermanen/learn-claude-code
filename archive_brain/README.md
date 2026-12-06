@@ -46,6 +46,31 @@ python -m archive_brain brain ~/Downloads/archives --yes --prune
 
 When you run `brain --yes`, the archive text is sent to Anthropic's API.
 
+## Automation
+
+`auto` re-scans the folder and writes a report to `.archive-brain-quarantine/runs/` each time. It logs only when something changed. Cleanup and upload stay off unless you ask for them:
+
+```bash
+# Watch every hour (Ctrl-C to stop)
+python -m archive_brain auto ~/Downloads/archives
+
+# Also move planned cleanups to quarantine on each run (reversible)
+python -m archive_brain auto ~/Downloads/archives --clean
+
+# Also sync archive text to the memory store on each run (needs an API key)
+python -m archive_brain auto ~/Downloads/archives --brain
+```
+
+For a cron job, use `--once` and point cron at the command. Run this from the repository root:
+
+```bash
+0 * * * * cd /path/to/learn-claude-code && python -m archive_brain auto ~/Downloads/archives --once --brain
+```
+
+## Self-improvement
+
+When you `restore` a file that `clean` moved, the app records that path in `.archive-brain-quarantine/learned.json`. Later `clean` plans leave those paths alone, so a suggestion you reversed is not repeated. Nothing else is inferred, and files change only through an explicit command.
+
 ## Rules and safety
 
 - **Duplicates:** files are compared by size, then SHA-256. The copy with the shortest path is kept, and the rest are quarantined. Hard links are not treated as duplicates.
